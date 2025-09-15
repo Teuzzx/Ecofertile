@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento de Coleta - EcoFertile</title>
+    <link rel="stylesheet" href="agendamento.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="./img/Logo compostagem.png" alt="EcoFertile Logo" />
+                <span class="logo-text">EcoFertile</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="index.html#sobre" class="nav-link">Sobre</a></li>
+                    <li><a href="index.html#servicos" class="nav-link">Serviços</a></li>
+                    <li><a href="index.html#contato" class="nav-link">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="login-area">
+                <a href="login.html" class="login-btn">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Progress Steps -->
+            <div class="progress-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Endereço</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Detalhes</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Confirmação</div>
+                </div>
+            </div>
+
+            <!-- Form Container -->
+            <div class="form-container">
+                <div class="form-header">
+                    <h1>Agende sua Coleta de Resíduos Orgânicos</h1>
+                    <p>Preencha os dados abaixo para agendar a coleta em sua residência ou empresa</p>
+                </div>
+
+                <form id="agendamento-form" class="agendamento-form">
+                    <!-- Step 1: Address -->
+                    <div class="form-step active" data-step="1">
+                        <h2>Informações de Endereço</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cep">CEP *</label>
+                                <div class="input-container">
+                                    <input type="text" id="cep" name="cep" placeholder="00000-000" required>
+                                    <button type="button" class="search-cep-btn">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="numero">Número *</label>
+                                <input type="text" id="numero" name="numero" placeholder="123" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rua">Rua/Avenida *</label>
+                            <input type="text" id="rua" name="rua" placeholder="Nome da rua" required readonly>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bairro">Bairro *</label>
+                                <input type="text" id="bairro" name="bairro" placeholder="Nome do bairro" required readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="cidade">Cidade *</label>
+                                <input type="text" id="cidade" name="cidade" placeholder="Nome da cidade" required readonly>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="complemento">Complemento</label>
+                            <input type="text" id="complemento" name="complemento" placeholder="Apartamento, bloco, etc. (opcional)">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary next-step">
+                                Próximo <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Details -->
+                    <div class="form-step" data-step="2">
+                        <h2>Detalhes da Coleta</h2>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nome">Nome Completo *</label>
+                                <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefone">Telefone *</label>
+                                <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="data">Data da Coleta *</label>
+                                <input type="date" id="data" name="data" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="periodo">Período *</label>
+                                <select id="periodo" name="periodo" required>
+                                    <option value="">Selecione o período</option>
+                                    <option value="manha">Manhã (08:00 - 12:00)</option>
+                                    <option value="tarde">Tarde (13:00 - 17:00)</option>
+                                    <option value="noite">Noite (18:00 - 20:00)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tipo-residuo">Tipo de Resíduo *</label>
+                                <select id="tipo-residuo" name="tipo-residuo" required>
+                                    <option value="">Selecione o tipo</option>
+                                    <option value="organico-domestico">Resíduos Orgânicos Domésticos</option>
+                                    <option value="podas-jardim">Podas de Jardim</option>
+                                    <option value="folhas-secas">Folhas Secas</option>
+                                    <option value="restos-comida">Restos de Comida</option>
+                                    <option value="misto">Material Misto</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="quantidade">Quantidade Estimada (kg) *</label>
+                                <input type="number" id="quantidade" name="quantidade" placeholder="Ex: 10" min="1" max="1000" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="observacoes">Observações Especiais</label>
+                            <textarea id="observacoes" name="observacoes" placeholder="Informações adicionais sobre a coleta (opcional)" rows="4"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary prev-step">
+                                <i class="fas fa-arrow-left"></i> Anterior
+                            </button>
+                            <button type="button" class="btn btn-primary next-step">
+                                Próximo <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Confirmation -->
+                    <div class="form-step" data-step="3">
+                        <h2>Confirmação dos Dados</h2>
+
+                        <div class="confirmation-card">
+                            <div class="confirmation-section">
+                                <h3><i class="fas fa-map-marker-alt"></i> Endereço de Coleta</h3>
+                                <div id="endereco-confirmacao" class="confirmation-content"></div>
+                            </div>
+
+                            <div class="confirmation-section">
+                                <h3><i class="fas fa-user"></i> Dados Pessoais</h3>
+                                <div id="dados-confirmacao" class="confirmation-content"></div>
+                            </div>
+
+                            <div class="confirmation-section">
+                                <h3><i class="fas fa-calendar-alt"></i> Detalhes da Coleta</h3>
+                                <div id="coleta-confirmacao" class="confirmation-content"></div>
+                            </div>
+                        </div>
+
+                        <div class="terms-section">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="aceitar-termos" required>
+                                <span class="checkmark"></span>
+                                Aceito os <a href="#" class="terms-link">termos e condições</a> do serviço
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary prev-step">
+                                <i class="fas fa-arrow-left"></i> Anterior
+                            </button>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-check"></i> Confirmar Agendamento
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Success Modal -->
+            <div id="success-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <i class="fas fa-check-circle success-icon"></i>
+                        <h3>Agendamento Confirmado!</h3>
+                    </div>
+                    <div class="modal-body">
+                        <p>Sua coleta foi agendada com sucesso!</p>
+                        <div class="success-details">
+                            <div class="detail-item">
+                                <i class="fas fa-calendar"></i>
+                                <span id="success-date"></span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span id="success-time"></span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-phone"></i>
+                                <span>Confirmação via WhatsApp</span>
+                            </div>
+                        </div>
+                        <div class="whatsapp-section">
+                            <p>Clique no botão abaixo para confirmar via WhatsApp:</p>
+                            <button id="whatsapp-btn" class="btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i>
+                                Confirmar no WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-primary" onclick="closeSuccessModal()">
+                            Voltar ao Início
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="/placeholder.svg?height=40&width=40" alt="EcoFertile Logo" />
+                        <span>EcoFertile</span>
+                    </div>
+                    <p>Transformando resíduos orgânicos em soluções sustentáveis.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> (11) 9999-9999</li>
+                        <li><i class="fas fa-envelope"></i> contato@ecofertile.com.br</li>
+                        <li><i class="fas fa-map-marker-alt"></i> São Paulo, SP</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EcoFertile - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="agendamento.js"></script>
+</body>
+</html>
